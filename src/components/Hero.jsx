@@ -17,7 +17,7 @@ const Hero = ({ searchQuery }) => {
         const response = await fetch(
           `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(
             searchQuery
-          )}&maxResults=35`
+          )}&maxResults=35&key=AIzaSyAtvvA4stplCTpMpugij25g2iVofhLskpU`
         );
 
         if (!response.ok) throw new Error("Failed to fetch");
@@ -70,7 +70,7 @@ const Hero = ({ searchQuery }) => {
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
-
+  
   const getPlaceholder = (title) => {
     const initials = title
       .split(" ")
@@ -155,11 +155,10 @@ const Hero = ({ searchQuery }) => {
                 {[...Array(5)].map((_, i) => (
                   <StarIcon
                     key={i}
-                    className={`h-5 w-5 ${
-                      i < Math.floor(book.rating)
+                    className={`h-5 w-5 ${i < Math.floor(book.rating)
                         ? "text-yellow-400"
                         : "text-gray-600"
-                    }`}
+                      }`}
                   />
                 ))}
               </div>
@@ -200,11 +199,10 @@ const Hero = ({ searchQuery }) => {
           <button
             key={p}
             onClick={() => setCurrentPage(p)}
-            className={`px-4 py-2 rounded ${
-              p === currentPage
+            className={`px-4 py-2 rounded ${p === currentPage
                 ? "bg-cyan-600 text-white"
                 : "bg-gray-800 text-cyan-300"
-            }`}
+              }`}
           >
             {p}
           </button>
